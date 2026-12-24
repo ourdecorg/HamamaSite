@@ -4,25 +4,28 @@
 meta:
   lang: en
   dir: ltr
-  title: "The Hamama — A living space for shared creation"
-  description: "A living space for shared creation, community learning and human-centered innovation."
+  title: "Hamama — New ways to create together"
+  description: "A community exploring and developing new ways to collaborate, organize and create shared value."
 
 nav:
-  brand: "The Hamama"
+  brand: "Hamama"
+  aria: "Main navigation"
+  skip: "Skip to main content"
   items:
     - { label: "What We Do", href: "#what" }
-    - { label: "Focus", href: "#focus" }
+    - { label: "Initiatives", href: "#focus" }
     - { label: "Portal", href: "https://portal.hamama.org" }
     - { label: "How We Work", href: "#work" }
     - { label: "Connect", href: "#connect" }
   switch: { label: "עברית", href: "/" }
 
 hero:
-  title: "The Hamama (Greenhouse)"
-  tagline: "A living space for shared creation, community learning and human-centered innovation."
-  intro: "The Hamama is a small, open community for people who want to create together — without turning every idea into a startup, every group into an organization, or every collaboration into a hierarchy."
+  title: "Creating together. New ways to organize."
+  tagline: "Community, research and human-centered innovation"
+  intro: "Hamama (the Greenhouse) is a community that explores, creates and experiments with new ways of collaborating. We study how people and technology can create shared value through freedom, trust and responsibility, and turn our learnings into practical initiatives and tools."
+  image_note: "Illustrative photograph"
   primary: { label: "Start a conversation", href: "mailto:greenhouse.hamama@gmail.com" }
-  secondary: { label: "Explore what we do", href: "#what" }
+  secondary: { label: "Explore our initiatives", href: "#focus" }
 
 portal_card:
   label: "Hamama Portal"
@@ -30,16 +33,16 @@ portal_card:
   cta: { label: "Explore Initiatives →", href: "https://portal.hamama.org" }
 
 why:
-  title: "Why it exists"
+  title: "The questions that guide us"
   intro: "Many good ideas stay inside one person’s head. Many communities have talent, energy and goodwill — but no simple way to turn that energy into shared action. The Hamama exists to explore these questions in practice."
   questions:
-    - "How do we create together without a boss?"
-    - "How do decisions emerge without forcing people into one structure?"
-    - "How do we recognize different kinds of contribution?"
+    - "How can we cultivate initiative and decentralized leadership?"
+    - "How can we make shared decisions while preserving autonomy?"
+    - "How can we recognize diverse contributions and share value fairly?"
     - "How can technology support trust, freedom and responsibility?"
 
 what:
-  title: "What We Do"
+  title: "From idea to initiative"
   intro: "In the Hamama, people can bring early ideas into conversation, find partners and language, and turn vague thoughts into clearer initiatives."
   items:
     - { title: "Bring an early idea", text: "Test it with others and let it become clearer through dialogue." }
@@ -49,12 +52,13 @@ what:
     - { title: "Learn from others", text: "Learn from similar communities, labs and networks around the world." }
 
 focus:
-  title: "Our Current Focus Areas"
+  title: "From research to practice"
+  intro: "Hamama develops and cultivates initiatives, tools and infrastructure that connect people, communities and ideas."
   portal:
     title: "Future Initiatives Portal"
     subtitle: "Open gateway to a broader ecosystem"
     text: "A place where ideas, people, needs, and independent initiatives can discover one another and form new collaborations beyond Hamama."
-    cta: { label: "Explore Future Initiatives →", href: "https://portal.hamama.org" }
+    cta: { label: "Visit the initiatives portal", href: "https://portal.hamama.org" }
   cards:
     - title: "VAST"
       subtitle: "Value Attribution and Sharing Toolkit"
@@ -69,14 +73,14 @@ focus:
       text: "A place for deeper exploration of decentralized communities, ethical technology, trust, attention and new interfaces between communities and institutions."
 
 work:
-  title: "How We Work"
-  intro: "The Hamama has no fixed hierarchy. People gather around what matters to them, take responsibility naturally, and let structure emerge from the group itself."
+  title: "Our working principles"
+  intro: "People organize around what matters to them, choose how to contribute, and take responsibility for their choices. Structure evolves from the group’s needs and learning."
   items:
     - { title: "Start from real energy", text: "Pay attention to what people actually care about." }
-    - { title: "No coercion", text: "People join, lead, pause or step back according to real commitment." }
-    - { title: "Make things concrete", text: "Move from big words to small experiments." }
+    - { title: "Freedom and commitment", text: "People join, lead, pause or step back according to real commitment." }
+    - { title: "Experiment and learn", text: "Move from big words to small experiments." }
     - { title: "Keep ownership shared", text: "Ideas, credit and value should not disappear into one person’s hands." }
-    - { title: "Let governance emerge", text: "Community systems grow from the actions and needs of the group." }
+    - { title: "Governance through practice", text: "Community systems grow from the actions and needs of the group." }
 
 book:
   eyebrow: "Book / personal reflection"
@@ -91,8 +95,8 @@ book:
   quote: "“Communities are not built once. They are woven again and again — through attention, responsibility, trust, conflict, repair, and care.”"
 
 connect:
-  title: "Let’s see what can grow together."
-  text: "If you are building a community, starting a shared initiative, researching new models of value, or asking similar questions — we would be happy to meet."
+  title: "Let’s start a conversation."
+  text: "We welcome conversations with people, communities, researchers and organizations exploring new ways to create together, organize and share value. We would be happy to meet and explore opportunities for collaboration."
   email: "greenhouse.hamama@gmail.com"
   closing: "Together, slowly and responsibly."
 
