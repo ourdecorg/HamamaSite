@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import BookCover from './BookCover.astro';
+const { t } = Astro.props;
+const b = t.book;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (h) => h.startsWith('/') ? base + h : h;
+const isHebrew = t.meta.lang === 'he';
+const home = isHebrew ? '/' : '/en/';
+const other = isHebrew ? 'en' : 'he';
+const alternate = isHebrew ? '/en/research/the-human-fabric/' : '/research/the-human-fabric/';
+const canonical = 'https://hamama.org' + b.detail.href;
+const arrow = isHebrew ? '→' : '←';
+let chapterOffset = 1;
+---
+<!doctype html>
+<html lang={t.meta.lang} dir={t.meta.dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#173d32" />
+  <title>{b.cover_title} | {t.nav.brand}</title>
+  <meta name="description" content={b.description} />
+  <meta property="og:title" content={b.cover_title} />
+  <meta property="og:description" content={b.description} />
+  <meta property="og:type" content="book" />
+  <meta property="og:url" content={canonical} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="he" href="https://hamama.org/research/the-human-fabric/" />
+  <link rel="alternate" hreflang="en" href="https://hamama.org/en/research/the-human-fabric/" />
+  <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip-link" href="#main">{t.nav.skip}</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href={href(home)}><img src={href('/favicon.svg')} alt="" width="36" height="36" /><span>{t.nav.brand}</span></a>
+      <nav class="nav-links" aria-label={t.nav.aria}>
+        <a href={href(home) + '#human-fabric'}>{b.research_title}</a>
+        <a class="lang" href={href(alternate)} hreflang={other} lang={other}>{t.nav.switch.label}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="publication">
+    <section class="publication-hero section">
+      <div class="wrap">
+        <a class="text-link publication-back" href={href(home) + '#human-fabric'}><span aria-hidden="true">{arrow} </span>{b.back}</a>
+        <div class="book-grid">
+          <div>
+            <p class="eyebrow">{b.eyebrow}</p>
+            <h1 class="publication-title" lang="en" dir="ltr">{b.cover_title}</h1>
+            <p class="publication-subtitle">{b.subtitle}</p>
+            <p class="book-edition">{b.edition}</p>
+            <p class="book-body">{b.body}</p>
+            <div class="book-btns">
+              <a class="btn btn-primary" href={href(b.read.href)} target="_blank" rel="noopener noreferrer">{b.read.label}</a>
+              <a class="text-link" href={b.talk.href}>{b.talk.label}</a>
+            </div>
+          </div>
+          <div class="book-side"><BookCover b={b} /></div>
+        </div>
+      </div>
+    </section>
+    <section class="section publication-summary">
+      <div class="wrap split-section">
+        <div><h2>{b.summary_title}</h2></div>
+        <div class="publication-prose"><p>{b.summary}</p><p class="publication-boundary">{b.boundary}</p></div>
+      </div>
+    </section>
+    <section class="section publication-insights">
+      <div class="wrap">
+        <div class="section-heading"><h2>{b.insights_title}</h2></div>
+        <div class="focus-grid">
+          {b.insights.map((item) => <article class="focus-card"><p class="fc-sub">{item.chapter}</p><h3>{item.title}</h3><p class="fc-text">{item.text}</p></article>)}
+        </div>
+      </div>
+    </section>
+    <section class="section publication-contents">
+      <div class="wrap">
+        <div class="section-heading"><h2>{b.contents_title}</h2><p>{b.contents_intro}</p></div>
+        <div class="publication-parts">
+          {b.parts.map((part) => {
+            const start = chapterOffset;
+            chapterOffset += part.chapters.length;
+            return <article class="publication-part"><h3>{part.title}</h3><ol start={start}>{part.chapters.map((chapter) => <li>{chapter}</li>)}</ol></article>;
+          })}
+        </div>
+        <p class="publication-appendix">{b.appendix}</p>
+        <div class="book-btns"><a class="btn btn-primary" href={href(b.read.href)} target="_blank" rel="noopener noreferrer">{b.read.label}</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href={href(home)}><img src={href('/favicon.svg')} alt="" width="30" height="30" /><span>{t.nav.brand}</span></a>
+      <p>{t.connect.closing}</p>
+      <a class="privacy-open" href={href(home + 'privacy/')}>{t.privacy.link}</a>
+    </div>
+  </footer>
+</body>
+</html>

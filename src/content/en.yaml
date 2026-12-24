@@ -16,6 +16,7 @@ nav:
     - { label: "Initiatives", href: "#focus" }
     - { label: "Portal", href: "https://portal.hamama.org" }
     - { label: "How We Work", href: "#work" }
+    - { label: "Research & insights", href: "#human-fabric" }
     - { label: "Connect", href: "#connect" }
   switch: { label: "עברית", href: "/" }
 
@@ -83,15 +84,30 @@ work:
     - { title: "Governance through practice", text: "Community systems grow from the actions and needs of the group." }
 
 book:
-  eyebrow: "Book / personal reflection"
-  title: "The Human Fabric"
-  subtitle: "A personal reflection from within the Greenhouse experiment"
-  body: "The Human Fabric is a personal reflection by Guy Blat, one of the initiators of the Hamama. It does not pretend to speak on behalf of all Hamama members, nor to define the community in a final way. It is an attempt to document one layer of learning from a small, living experiment in community, presence, responsibility, technology, and shared creation. The book explores the tension between warmth and structure, personal healing and collective practice, decentralized leadership and shared responsibility, technology and human presence. The Hamama itself remains wider than any single text, person, or interpretation."
-  invite: "This book is offered as an open invitation to think, question, and continue the conversation."
-  read: { label: "Read / Download the Book", href: "https://drive.google.com/file/d/1yoBRf1t1FerX7NBWePWRv8pY5OZ0TVcE/view?usp=sharing" }
-  talk: { label: "Start a conversation about the book", href: "mailto:greenhouse.hamama@gmail.com" }
+  research_title: "Research & insights"
+  research_intro: "Learning through practice: we experiment with new ways to organize and collaborate, documenting questions, insights and practices that emerge along the way."
+  eyebrow: "A personal publication from the Greenhouse experiment"
+  subtitle: "A personal journey, collective lessons and a practical field guide for small communities"
+  body: "Written by Guy Blat, one of the initiators of Hamama, the book translates learning from a small community experiment into principles and practices: leadership that can circulate, responsibility by choice, trust, conflict repair and technology that supports human presence."
+  invite: "The book offers a personal perspective on the shared experiment, not an official position of Hamama."
+  detail: {"label": "Explore the book & insights", "href": "/en/research/the-human-fabric/"}
+  read: {"label": "Read the full book (PDF)", "href": "/publications/the-human-fabric.pdf"}
+  talk: {"label": "Start a conversation about the book", "href": "mailto:greenhouse.hamama@gmail.com"}
   cover_title: "The Human Fabric"
   cover_subtitle: "Personal Journey, Collective Lessons, and the Greenhouse Experiment"
+  cover_author: "Guy Blat"
+  edition: "Revised practical edition · July 2026 · 27 pages · English"
+  description: "The Human Fabric by Guy Blat: a small-circle field guide to decentralized leadership, responsibility and technology in service of people."
+  back: "Back to Hamama"
+  summary_title: "About the book"
+  summary: "The book documents a founder’s journey from a personal longing to create something meaningful toward a shared practice of creation. Drawing on an experiment with five or six people, it explores how care can become practice, responsibility can become visible, and leadership can travel without losing human warmth."
+  boundary: "This is a working field guide drawn from a small community experiment, not a validated model for large organizations. It reflects the author’s perspective and does not speak on behalf of all Hamama members. The downloadable file is the revised working edition from July 2026."
+  insights_title: "Ideas to take into practice"
+  insights: [{"title": "Decentralization is not the absence of leadership", "text": "Map who actually holds leadership, memory, coordination and relational work, then explore how these functions can circulate among people.", "chapter": "Chapters 7–8"}, {"title": "Responsibility by choice", "text": "Invite clear, right-sized, keepable commitments with a genuine option to decline. Build trust through reliability over time.", "chapter": "Chapters 11 and 14"}, {"title": "Technology in service of presence", "text": "Use AI and digital tools to support memory, accessibility and coordination; keep listening, consent, repair and value judgments with people.", "chapter": "Chapters 4 and 12"}, {"title": "Structure that enables renewal", "text": "Create lightweight structures that can be reviewed and adapted, making room for conflict to lead to learning and repair.", "chapter": "Chapters 13 and 17"}]
+  contents_title: "Table of contents"
+  contents_intro: "18 chapters and a practical appendix."
+  parts: [{"title": "Part I — The Root: A Personal Journey Toward Community", "chapters": ["The Need to Create Something Meaningful", "The Wound of Use and the Question of Integrity", "From Proving to Serving", "Technology, Presence, and the Human Heart"]}, {"title": "Part II — The Field: The Greenhouse Experiment", "chapters": ["A Community Is Not a Project", "A Living Field Needs Shared Language", "Decentralization Does Not Remove Leadership", "Field-Holding Is Real Work"]}, {"title": "Part III — The Lessons: What the Greenhouse Taught Us", "chapters": ["Warmth Without Structure Scatters", "Structure Without Warmth Hardens", "Responsibility Must Be Invited, Not Imposed", "Technology Must Serve Presence", "Conflict Is a Sign of Life", "Trust Is Built Through Small Commitments"]}, {"title": "Part IV — The Human Fabric", "chapters": ["Personal Healing Becomes Communal Practice", "Communities Are Woven, Not Built", "Designing for Renewal, Not Control", "What the Greenhouse Is Still Teaching Us"]}]
+  appendix: "Appendix — The Greenhouse Operating System: a monthly rhythm, core roles and open questions."
   quote: "“Communities are not built once. They are woven again and again — through attention, responsibility, trust, conflict, repair, and care.”"
 
 connect:

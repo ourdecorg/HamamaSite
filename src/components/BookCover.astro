@@ -1,0 +1,11 @@
+---
+const { b } = Astro.props;
+---
+<div class="cover" dir="ltr" lang="en">
+  <div class="cover-weave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="cover-title">
+    <p class="cover-main">{b.cover_title}</p>
+    <p>{b.cover_subtitle}</p>
+  </div>
+  <p class="cover-author">{b.cover_author}</p>
+</div>
