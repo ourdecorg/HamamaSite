@@ -3,149 +3,166 @@ import '../styles/global.css';
 import PrivacyBody from './PrivacyBody.astro';
 const { t } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const pad = (i) => String(i + 1).padStart(2, '0');
-// Resolve site-internal absolute paths ("/en/") against the deploy base; leave anchors/external links alone.
 const href = (h) => (h.startsWith('/') ? base + h : h);
-const ext = (h) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+const ext = (h) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 const other = t.meta.lang === 'he' ? 'en' : 'he';
+const isHebrew = t.meta.lang === 'he';
+const contactArrow = isHebrew ? '←' : '→';
+const focusItems = [t.focus.portal, ...t.focus.cards];
 ---
 <!doctype html>
 <html lang={t.meta.lang} dir={t.meta.dir}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#173d32" />
   <title>{t.meta.title}</title>
   <meta name="description" content={t.meta.description} />
   <meta property="og:title" content={t.meta.title} />
   <meta property="og:description" content={t.meta.description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hamama.org/images/collaboration.jpg" />
+  <link rel="canonical" href={isHebrew ? 'https://hamama.org/' : 'https://hamama.org/en/'} />
   <link rel="alternate" hreflang="he" href="https://hamama.org/" />
   <link rel="alternate" hreflang="en" href="https://hamama.org/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://hamama.org/" />
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Inter:wght@400;600;700&family=Vollkorn:wght@500;600&family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Vollkorn:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main">{t.nav.skip}</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href={href(isHebrew ? '/' : '/en/')}>
+        <img src={`${base}/favicon.svg`} alt="" width="36" height="36" />
+        <span>{t.nav.brand}</span>
+      </a>
+      <nav class="nav-links" aria-label={t.nav.aria}>
+        {t.nav.items.map((i) => <a href={href(i.href)} {...ext(i.href)}>{i.label}</a>)}
+        <a class="lang" href={href(t.nav.switch.href)} hreflang={other} lang={other}>{t.nav.switch.label}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
     <section class="hero">
-      <header class="nav">
-        <a class="brand" href="#">{t.nav.brand}</a>
-        <nav class="nav-links" aria-label="Main">
-          {t.nav.items.map((i) => <a class:list={{ strong: i.href.startsWith('http') }} href={href(i.href)} {...ext(i.href)}>{i.label}</a>)}
-          <a class="lang" href={href(t.nav.switch.href)} hreflang={other} lang={other}>{t.nav.switch.label}</a>
-        </nav>
-      </header>
-      <div class="hero-text">
-        <h1>{t.hero.title}</h1>
-        <p class="tagline">{t.hero.tagline}</p>
-        <p class="hero-intro">{t.hero.intro}</p>
-        <div class="hero-btns">
-          <a class="btn btn-primary" href={href(t.hero.primary.href)}>{t.hero.primary.label}</a>
-          <a class="btn btn-light" href={href(t.hero.secondary.href)}>{t.hero.secondary.label}</a>
-        </div>
-      </div>
-      <div class="dots" aria-hidden="true" dir="ltr">
-        <span class="dot d-mint"></span><span class="rule"></span><span class="dot d-big"></span><span class="rule"></span><span class="dot d-orange"></span>
-      </div>
-      <div class="portal-strip">
-        <div class="portal-strip-text">
-          <p class="eyebrow">{t.portal_card.label}</p>
-          <p>{t.portal_card.text}</p>
-        </div>
-        <a class="btn btn-primary btn-43" href={t.portal_card.cta.href} {...ext(t.portal_card.cta.href)}>{t.portal_card.cta.label}</a>
-      </div>
-    </section>
-
-    <section class="why">
-      <h2>{t.why.title}</h2>
-      <p class="intro">{t.why.intro}</p>
-      <div class="why-grid">
-        {t.why.questions.map((q, i) => (
-          <div class="why-card"><p class="num">{pad(i)}</p><h3>{q}</h3></div>
-        ))}
-      </div>
-    </section>
-
-    <section class="what" id="what">
-      <h2>{t.what.title}</h2>
-      <p class="intro">{t.what.intro}</p>
-      <div class="what-grid">
-        {t.what.items.map((it) => (
-          <div class="what-card"><h3>{it.title}</h3><p>{it.text}</p></div>
-        ))}
-      </div>
-    </section>
-
-    <section class="focus" id="focus">
-      <h2>{t.focus.title}</h2>
-      <div class="portal-card">
-        <div class="portal-head"><h3>{t.focus.portal.title}</h3><span class="portal-dot" aria-hidden="true"></span></div>
-        <p class="portal-sub">{t.focus.portal.subtitle}</p>
-        <p class="portal-text">{t.focus.portal.text}</p>
-        <div class="graph" aria-hidden="true" dir="ltr">
-          <span class="edge e1"></span><span class="edge e2"></span>
-          <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
-          <span class="edge e3 wide-only"></span><span class="edge e4 wide-only"></span><span class="edge e5 wide-only"></span>
-          <span class="node n4"></span><span class="node n5"></span><span class="node n6"></span>
-        </div>
-        <a class="btn btn-portal" href={t.focus.portal.cta.href} {...ext(t.focus.portal.cta.href)}>{t.focus.portal.cta.label}</a>
-      </div>
-      <div class="focus-grid">
-        {t.focus.cards.map((c, i) => (
-          <div class:list={['focus-card', `fc${i + 1}`]}>
-            <h3>{c.title}</h3>
-            <p class="fc-sub">{c.subtitle}</p>
-            <p class="fc-text">{c.text}</p>
-            {c.cta && <a class="btn btn-soft" href={c.cta.href} {...ext(c.cta.href)}>{c.cta.label}</a>}
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="work" id="work">
-      <h2>{t.work.title}</h2>
-      <p class="intro">{t.work.intro}</p>
-      <div class="work-grid">
-        {t.work.items.map((it) => (
-          <div class="work-card"><h3>{it.title}</h3><p>{it.text}</p></div>
-        ))}
-      </div>
-    </section>
-
-    <section class="book" id="human-fabric">
-      <div class="book-text">
-        <p class="eyebrow">{t.book.eyebrow}</p>
-        <h2>{t.book.title}</h2>
-        <p class="book-sub">{t.book.subtitle}</p>
-        <p class="book-body">{t.book.body}</p>
-        <div class="invite"><p>{t.book.invite}</p></div>
-        <div class="book-btns">
-          <a class="btn btn-deep" href={t.book.read.href} target="_blank" rel="noopener">{t.book.read.label}</a>
-          <a class="text-link" href={t.book.talk.href}>{t.book.talk.label}</a>
-        </div>
-      </div>
-      <div class="book-side">
-        <div class="cover" dir="ltr" lang="en">
-          <div class="cover-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div>
-            <h3>{t.book.cover_title}</h3>
-            <p>{t.book.cover_subtitle}</p>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="tagline">{t.hero.tagline}</p>
+          <h1>{t.hero.title}</h1>
+          <p class="hero-intro">{t.hero.intro}</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href={href(t.hero.secondary.href)}>{t.hero.secondary.label}<span aria-hidden="true">{contactArrow}</span></a>
+            <a class="btn btn-light" href={href(t.hero.primary.href)}>{t.hero.primary.label}</a>
           </div>
         </div>
-        <blockquote class="quote"><p>{t.book.quote}</p></blockquote>
+        <figure class="hero-media">
+          <img src={`${base}/images/collaboration.jpg`} alt="" width="1200" height="800" fetchpriority="high" decoding="async" />
+          <figcaption>{t.hero.image_note}</figcaption>
+        </figure>
       </div>
     </section>
-
-    <section class="connect" id="connect">
-      <h2>{t.connect.title}</h2>
-      <p class="intro">{t.connect.text}</p>
-      <a class="btn btn-glass" href={`mailto:${t.connect.email}`}>{t.connect.email}</a>
-      <p class="closing">{t.connect.closing}</p>
+    <section class="focus section" id="focus">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>{t.focus.title}</h2>
+          <p>{t.focus.intro}</p>
+        </div>
+        <div class="focus-grid">
+          {focusItems.map((c, i) => (
+            <article class:list={['focus-card', { 'focus-feature': i === 0 }]}>
+              <p class="fc-sub">{c.subtitle}</p>
+              <h3>{c.title}</h3>
+              <p class="fc-text">{c.text}</p>
+              {c.cta && <a class="card-link" href={c.cta.href} {...ext(c.cta.href)}>{c.cta.label} <span aria-hidden="true">{contactArrow}</span></a>}
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
-    <footer class="site-footer">
-      <button type="button" class="privacy-open" data-privacy-open>{t.privacy.link}</button>
-    </footer>
+    <section class="why section">
+      <div class="wrap why-grid">
+        <div>
+          <h2>{t.why.title}</h2>
+          <p class="intro">{t.why.intro}</p>
+        </div>
+        <div class="why-questions">
+          {t.why.questions.map((q) => <p>{q}</p>)}
+        </div>
+      </div>
+    </section>
+    <section class="what section" id="what">
+      <div class="wrap split-section">
+        <div class="split-heading">
+          <h2>{t.what.title}</h2>
+          <p class="intro">{t.what.intro}</p>
+        </div>
+        <div class="structured-list">
+          {t.what.items.map((it) => (
+            <article class="list-row"><h3>{it.title}</h3><p>{it.text}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="work section" id="work">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>{t.work.title}</h2>
+          <p>{t.work.intro}</p>
+        </div>
+        <div class="work-grid">
+          {t.work.items.map((it) => (
+            <article class="work-card"><h3>{it.title}</h3><p>{it.text}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="book section" id="human-fabric">
+      <div class="wrap book-grid">
+        <div class="book-text">
+          <p class="eyebrow">{t.book.eyebrow}</p>
+          <h2 lang="en" dir="ltr">{t.book.title}</h2>
+          <p class="book-sub">{t.book.subtitle}</p>
+          <p class="book-body">{t.book.body}</p>
+          <p class="book-invite">{t.book.invite}</p>
+          <div class="book-btns">
+            <a class="btn btn-primary" href={t.book.read.href} target="_blank" rel="noopener noreferrer">{t.book.read.label}<span aria-hidden="true">{contactArrow}</span></a>
+            <a class="text-link" href={t.book.talk.href}>{t.book.talk.label}</a>
+          </div>
+        </div>
+        <div class="book-side">
+          <div class="cover" dir="ltr" lang="en">
+            <div class="cover-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div>
+              <h3>{t.book.cover_title}</h3>
+              <p>{t.book.cover_subtitle}</p>
+            </div>
+          </div>
+          <blockquote class="quote"><p>{t.book.quote}</p></blockquote>
+        </div>
+      </div>
+    </section>
+    <section class="connect section" id="connect">
+      <div class="wrap connect-grid">
+        <div>
+          <h2>{t.connect.title}</h2>
+          <p class="intro">{t.connect.text}</p>
+        </div>
+        <div class="connect-action">
+          <a class="btn btn-cream" href={`mailto:${t.connect.email}`}>{t.hero.primary.label}<span aria-hidden="true">{contactArrow}</span></a>
+          <a class="contact-email" href={`mailto:${t.connect.email}`} dir="ltr">{t.connect.email}</a>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href={href(isHebrew ? '/' : '/en/')}><img src={`${base}/favicon.svg`} alt="" width="30" height="30" /><span>{t.nav.brand}</span></a>
+      <p>{t.connect.closing}</p>
+      <a class="privacy-open" href={href(isHebrew ? '/privacy/' : '/en/privacy/')} data-privacy-open>{t.privacy.link}</a>
+    </div>
+  </footer>
   <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="privacy-dialog-head">
       <h2 id="privacy-title">{t.privacy.title}</h2>
@@ -156,7 +173,10 @@ const other = t.meta.lang === 'he' ? 'en' : 'he';
   <script is:inline>
     (function () {
       var d = document.getElementById('privacy-dialog');
-      document.querySelector('[data-privacy-open]').addEventListener('click', function () { d.showModal(); });
+      var open = document.querySelector('[data-privacy-open]');
+      open.addEventListener('click', function (e) {
+        if (typeof d.showModal === 'function') { e.preventDefault(); d.showModal(); }
+      });
       d.querySelector('[data-privacy-close]').addEventListener('click', function () { d.close(); });
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     })();
